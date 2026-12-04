@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Provider } from "react-redux";
+import StoreProvider from "./Redux/StoreProvider";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,7 +23,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="grid grid-cols-12 grid-rows-10 h-screen">{children}</body>
+      <body className="grid grid-cols-12 grid-rows-10 h-screen">
+       <StoreProvider>
+        {children}
+       </StoreProvider>
+       
+         </body>
     </html>
   );
 }
